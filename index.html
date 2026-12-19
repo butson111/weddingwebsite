@@ -12,24 +12,24 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261213-refinements" rel="stylesheet"/>
+<link href="style.css?v=20261219-pairs" rel="stylesheet"/>
 <noscript><style>
   .invitation-gate { display: none !important; }
   html.invitation-locked { overflow: auto !important; }
   html.invitation-active .site-header, html.invitation-active main { opacity: 1 !important; visibility: visible !important; }
   .hero-invitation { opacity: 1 !important; animation: none !important; }
 </style></noscript>
-<script defer="" src="script.js?v=20261213-refinements">
+<script defer="" src="script.js?v=20261219-galleries">
 </script>
 <link rel="icon" type="image/png" href="./images/monoblack.png"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Jayson &amp; Zenia | March 6, 2027"/>
 <meta property="og:description" content="Join Jayson and Zenia as they celebrate their wedding on March 6, 2027."/>
-<meta property="og:image" content="./images/our-photo-01.webp"/>
+<meta property="og:image" content="./images/photos/portrait.webp"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:title" content="Jayson &amp; Zenia | March 6, 2027"/>
 <meta name="twitter:description" content="Join Jayson and Zenia as they celebrate their wedding on March 6, 2027."/>
-<meta name="twitter:image" content="./images/our-photo-01.webp"/>
+<meta name="twitter:image" content="./images/photos/portrait.webp"/>
 </head>
 <body>
 <!-- Full-screen invitation cover: separate responsive images for landscape/desktop and portrait/mobile. -->
@@ -63,7 +63,7 @@
   <span class="music-button-text">MUSIC</span>
   <span class="music-status" aria-hidden="true"><span></span><span></span><span></span></span>
 </button>
-<!-- Petals fall continuously across every main-site section, without blocking clicks. -->
+<!-- Decorative petals sit behind the RSVP introduction and never intercept taps. -->
 <div aria-hidden="true" class="site-petals" id="sitePetals"></div>
 <header class="site-header" id="top">
 <div class="navbar container">
@@ -89,7 +89,7 @@
 <ul class="nav-links" id="navLinks">
 <li>
 <a href="#story">
-        Our Story
+        How It All Began
        </a>
 </li>
 <li>
@@ -223,9 +223,9 @@
       </p>
 </div>
 <div class="story-grid">
-<div aria-label="Our story photo slideshow" class="story-image" role="group">
-<img alt="Jayson and Zenia — photo 1" class="story-slide is-active" id="storySlideA" loading="lazy" src="./images/our-photo-01.webp"/>
-<img alt="" class="story-slide" id="storySlideB" loading="lazy"/>
+<div aria-label="How It All Began" aria-roledescription="slideshow" class="story-image" role="group">
+<img alt="Jayson and Zenia in white on the beach" class="story-slide is-active" id="storySlideA" loading="lazy" decoding="async" width="1080" height="1350" src="./images/story/01.webp"/>
+<img alt="" aria-hidden="true" class="story-slide" id="storySlideB" decoding="async" width="1080" height="1350"/>
 <div class="story-photo-controls">
 <button aria-label="Previous photo" class="story-photo-button" id="previousStoryPhoto" type="button">
          &lsaquo;
@@ -234,9 +234,6 @@
          &rsaquo;
         </button>
 </div>
-<span aria-hidden="true" class="story-photo-counter" id="storyPhotoCounter">
-        01 / 04
-       </span>
 </div>
 <div class="story-copy">
 <span class="story-number">
@@ -338,17 +335,19 @@ With grateful hearts, we'd love to have you be part of this special day as we ce
 </div>
 </div>
 </dialog>
-<!-- Replace images/our-photo-01.webp through our-photo-18.webp with your own photos. -->
+<!-- Add another 4:5 image inside the photo wall to enable scrolling. -->
 <section class="photos-section section-padding" id="photos" aria-labelledby="photosHeading">
   <div class="container photos-inner">
     <div class="section-intro photos-intro">
       <p class="eyebrow">A LITTLE COLLECTION OF US</p>
       <h2 class="section-heading" id="photosHeading">Our Photos</h2>
       <p class="section-description">Little moments, big memories, and all the adventures in between.</p>
-      <button type="button" class="wall-toggle" aria-pressed="false">Pause photos</button>
+      <button type="button" class="wall-toggle" hidden aria-pressed="false">Pause photos</button>
     </div>
   </div>
-  <div class="photo-wall" aria-label="Wedding photo gallery"></div>
+  <div class="photo-wall" role="group" aria-label="Wedding photo gallery">
+    <img src="./images/photos/portrait.webp" width="864" height="1080" loading="lazy" decoding="async" alt="Jayson and Zenia embracing as Zenia shows her ring"/>
+  </div>
 </section>
 <section class="details-section section-padding" id="details">
 <div class="container">
@@ -533,32 +532,16 @@ With grateful hearts, we'd love to have you be part of this special day as we ce
 <!-- Principal sponsors: names and titles in the order of the invitation reference. -->
 <div class="party-group party-group--sponsors">
 <h3 class="party-script">Principal Sponsors</h3>
-<div class="party-pair party-pair--sponsors">
-<div class="party-column">
-<ul class="party-names">
-<li>Dr. Angel Cabanilla Jr.</li>
-<li>Mr. Benjie Laureano</li>
-<li>Mr. Joseph Aries Manzon</li>
-<li>Mr. Jesus Manzon</li>
-<li>Mr. Janer Navarette</li>
-<li>Mr. Nathaniel Balanon</li>
-<li>Engr. Edison Galvan</li>
-<li>Mr. Arnold Carreon</li>
+<ul class="party-names party-pair--sponsors">
+  <li><span>Dr. Angel Cabanilla Jr.</span> <span>Mrs. Mary Jane De Guzman</span></li>
+  <li><span>Mr. Benjie Laureano</span> <span>Mrs. Zenaida Fernandez</span></li>
+  <li><span>Mr. Joseph Aries Manzon</span> <span>Mrs. Zenia Rachelle Bacong</span></li>
+  <li><span>Mr. Jesus Manzon</span> <span>Mrs. Rhoda Valencia</span></li>
+  <li><span>Mr. Janer Navarette</span> <span>Mrs. Leah Abegail Cabaddu</span></li>
+  <li><span>Mr. Nathaniel Balanon</span> <span>Mrs. Sheila Torres</span></li>
+  <li><span>Engr. Edison Galvan</span> <span>Mrs. Mary Lyn Ramos</span></li>
+  <li><span>Mr. Arnold Carreon</span> <span>Ms. Christie Castaneda</span></li>
 </ul>
-</div>
-<div class="party-column">
-<ul class="party-names">
-<li>Mrs. Mary Jane De Guzman</li>
-<li>Mrs. Zenaida Fernandez</li>
-<li>Mrs. Zenia Rachelle Bacong</li>
-<li>Mrs. Rhoda Valencia</li>
-<li>Mrs. Leah Abegail Cabaddu</li>
-<li>Mrs. Sheila Torres</li>
-<li>Mrs. Mary Lyn Ramos</li>
-<li>Ms. Christie Castaneda</li>
-</ul>
-</div>
-</div>
 </div>
 <!-- Special roles from left to right, as pictured. -->
 <div class="party-group party-group--symbols">
@@ -741,6 +724,6 @@ With grateful hearts, we'd love to have you be part of this special day as we ce
 </div>
 </section>
 </main>
-<script src="gallery.js?v=20261213-matched-speed"></script>
+<script src="gallery.js?v=20261219-pairs"></script>
 </body>
 </html>

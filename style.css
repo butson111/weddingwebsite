@@ -351,7 +351,10 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
 .story-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: clamp(32px, 6vw, 78px); }
 .story-image {
   position: relative;
-  height: clamp(320px, 39vw, 490px);
+  width: min(100%, 456px);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  touch-action: pan-y pinch-zoom;
   overflow: hidden;
   border-radius: 5px;
   background: #e8e4dc;
@@ -369,12 +372,11 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
 .story-photo-controls {
   position: absolute;
   z-index: 3;
-  top: 45%;
+  bottom: 14px;
   right: 15px;
   left: 15px;
   display: flex;
   justify-content: space-between;
-  transform: translateY(-50%);
   pointer-events: none;
 }
 .story-photo-button {
@@ -394,15 +396,6 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
   transition: background-color var(--ease);
 }
 .story-photo-button:hover { background: rgba(255,255,255,.40); }
-.story-photo-counter {
-  position: absolute;
-  right: 19px;
-  bottom: 15px;
-  color: white;
-  font-size: 10px;
-  letter-spacing: .13em;
-  text-shadow: 0 1px 4px #333;
-}
 .story-copy h3 { margin: 16px 0 20px; font: 400 clamp(31px, 3.6vw, 46px)/1.28 var(--serif); }
 .story-copy > p { margin: 0 0 16px; color: #645e58; font-size: 13px; line-height: 1.95; }
 .story-copy .button { margin-top: 14px; }
@@ -537,31 +530,32 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
   text-shadow: 0 1px 2px rgba(255,255,255,.92), 0 0 12px rgba(255,255,255,.5);
 }
 .party-group--sponsors > .party-script { margin-bottom: 19px; }
-/* Principal sponsors — two aligned serif columns with a center divider.
-   Use the existing Playfair Display font; allow natural wrapping only when needed. */
+/* Each list item keeps the original partners together, with a shared center line. */
 .party-pair--sponsors {
   position: relative;
-  grid-template-columns: minmax(0, 1.12fr) 1px minmax(0, 1fr);
-  column-gap: clamp(18px, 3vw, 42px);
+  margin-inline: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-.party-pair--sponsors .party-column:first-child { grid-column: 1; grid-row: 1; text-align: right; }
-.party-pair--sponsors .party-column:last-child { grid-column: 3; grid-row: 1; text-align: left; }
-
-.party-pair--sponsors .party-names li {
+.party-pair--sponsors li {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(36px, 6vw, 84px);
+  align-items: baseline;
   margin-bottom: 4px;
-  white-space: normal;
-  text-wrap: wrap;
+  white-space: nowrap;
   overflow-wrap: normal;
 }
-.party-pair--sponsors .party-names li:last-child { margin-bottom: 0; }
+.party-pair--sponsors li:last-child { margin-bottom: 0; }
+.party-pair--sponsors li span:first-child { text-align: right; }
+.party-pair--sponsors li span:last-child { text-align: left; }
 .party-pair--sponsors::before {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: stretch;
-  width: 1px;
-  margin-block: 4px;
-  background: rgba(69,61,51,.56);
   content: "";
+  position: absolute;
+  inset: 4px auto 4px 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  background: rgba(69,61,51,.56);
 }
 
 .party-symbols {
@@ -587,7 +581,8 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
   .party-group--honor { padding-bottom: 14px; }
   .party-group--little { padding-top: 15px; padding-bottom: 0; }
   .party-pair { column-gap: clamp(13px, 3vw, 26px); }
-  .party-pair--sponsors { column-gap: clamp(12px, 2.5vw, 24px); }
+  .party-pair--sponsors { width: min(100%, 620px); }
+  .party-pair--sponsors li { column-gap: clamp(16px, 3.6vw, 32px); margin-bottom: 8px; }
   
   .party-script { font-size: clamp(27px, 5vw, 35px); line-height: 1.14; }
   .party-names { font-size: clamp(12.5px, 2.15vw, 14px); line-height: 1.65; }
@@ -603,12 +598,6 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
   .party-group--honor .party-script { font-size: clamp(23px, 6.2vw, 30px); }
   .party-section .section-description { max-width: 280px; }
   .party-section .section-heading { font-size: clamp(44px, 10vw, 55px); }
-  .party-pair--sponsors {
-    width: min(100%, calc(100vw - 52px));
-    margin-inline: auto;
-    column-gap: clamp(7px, 1.8vw, 11px);
-  }
-  
   .party-group--parents .party-script { font-size: clamp(24px, 6.3vw, 31px); }
   .party-section > .container { width: calc(100% - 30px); }
   .party-pair--children { row-gap: 26px; }
@@ -625,6 +614,8 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
    Canva desktop: 1920x1080; mobile: 1080x2340.
    No overlay, crop, or tiling; design a clear center for readable text. */
 .rsvp-section {
+  position: relative;
+  z-index: 81; /* Cover the petals only within the RSVP section. */
   background-color: var(--page);
   background-image: url("./images/rsvp-desktop.webp");
   background-position: center;
@@ -734,7 +725,6 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
   .hero-and { font-size: clamp(21px, 3.7vw, 27px); }
   .story-grid, .venue-grid, .faq-layout { grid-template-columns: 1fr; }
   .story-grid { gap: 30px; }
-  .story-image { height: clamp(300px,75vw,480px); }
   .venue-image { height: clamp(235px,50vw,330px); }
   .attire-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .faq-layout { gap: 32px; }
@@ -986,17 +976,13 @@ html.invitation-active main {
 }
 
 
-/* GRAVITY-STYLE SITE PETALS
-   Fixed to the visible viewport, NOT to document sections. JS moves them
-   only downwards with time-based gravity, regardless of scroll direction.
-   Keep above all main-site content but below the navigation and front cover. */
+/* Stable travel distance while phone browsers show or hide their toolbars.
+   No scroll events, layout changes or per-frame JavaScript drive this layer. */
 .site-petals {
+  --travel: calc(100vh + 64px);
   position: fixed;
   z-index: 80;
   inset: 0;
-  width: 100%;
-  height: 100vh; /* fallback */
-  height: 100dvh;
   overflow: hidden;
   contain: layout paint style;
   pointer-events: none;
@@ -1005,18 +991,21 @@ html.invitation-active main {
   visibility: visible;
   transition: opacity 700ms ease;
 }
+@supports (height: 100lvh) {
+  .site-petals { --travel: calc(100lvh + 64px); }
+}
 html.invitation-active .site-petals { opacity: 0; visibility: hidden; }
+html.invitation-active .site-petal { animation-play-state: paused; }
 .site-petal {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -32px;
+  left: var(--petal-left);
   width: var(--petal-size);
-  height: calc(var(--petal-size) * 1.3);
-  border-radius: 80% 12% 75% 20%;
-  background: radial-gradient(ellipse at 25% 25%, #fff8fa 0%, #f0b4c7 60%, #d991af 100%);
-  filter: drop-shadow(0 1px 1px rgba(131, 70, 82, .12));
-  opacity: 0;
-  transform-origin: center;
+  height: calc(var(--petal-size) * 1.42);
+  border-radius: 70% 55% 75% 16% / 65% 48% 85% 35%;
+  background: radial-gradient(ellipse at 28% 18%, #ffeef2, #ef9db7 64%, #c66681);
+  opacity: var(--petal-opacity);
+  animation: petal-fall var(--petal-duration) linear var(--petal-delay) infinite;
   will-change: transform;
 }
 .site-petal:nth-child(3n) {
@@ -1024,6 +1013,19 @@ html.invitation-active .site-petals { opacity: 0; visibility: hidden; }
 }
 .site-petal:nth-child(4n) {
   background: radial-gradient(ellipse at 25% 25%, #fffafb, #ebc8e6 64%, #d1a0d0);
+}
+@keyframes petal-fall {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scaleX(.82); }
+  15%  { transform: translate3d(var(--drift), calc(var(--travel) * .15), 0) rotate(66deg) scaleX(.48); }
+  23%  { transform: translate3d(calc(var(--drift) * 1.12), calc(var(--travel) * .23), 0) rotate(112deg) scaleX(.9); }
+  45%  { transform: translate3d(calc(var(--drift) * -.48), calc(var(--travel) * .45), 0) rotate(200deg) scaleX(.58); }
+  53%  { transform: translate3d(calc(var(--drift) * -.58), calc(var(--travel) * .53), 0) rotate(248deg) scaleX(.94); }
+  75%  { transform: translate3d(calc(var(--drift) * .92), calc(var(--travel) * .75), 0) rotate(348deg) scaleX(.52); }
+  82%  { transform: translate3d(var(--drift), calc(var(--travel) * .82), 0) rotate(390deg) scaleX(.9); }
+  100% { transform: translate3d(0, var(--travel), 0) rotate(468deg) scaleX(.7); }
+}
+@media (max-width: 700px) {
+  .site-petal:nth-child(n+37) { display: none; }
 }
 @media (max-height: 690px) and (max-width: 600px) {
   .hero-content { padding-top: 72px; padding-bottom: 35px; }
@@ -1196,21 +1198,31 @@ html.invitation-active .site-petals { opacity: 0; visibility: hidden; }
 
 
 /* Full-bleed infinite photo wall */
-.photos-section { overflow: hidden; background: #fdfaf5; padding-bottom: 0; }
+.photos-section.section-padding { overflow: hidden; background: #fdfaf5; padding-bottom: 0; }
 .photos-intro { margin-bottom: 24px; }
+.photo-wall > img:only-child {
+  display: block;
+  width: min(calc(100% - 36px), 432px);
+  height: auto;
+  margin: 0 auto clamp(48px, 8vw, 110px);
+  border-radius: 5px;
+}
 .wall-toggle { border: 1px solid #a18a80; border-radius: 30px; background: transparent; color: #66534c; padding: 8px 18px; cursor: pointer; font: inherit; font-size: 12px; }
-.photo-wall { width: 100%; display: grid; gap: 5px; overflow: hidden; --tile-h: clamp(190px, 16vw, 250px); --tile-w: clamp(240px, 22vw, 340px); }
+.photo-wall { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; overflow: hidden; --tile-w: clamp(168px, 16vw, 224px); }
 .wall-row { overflow: hidden; }
 .wall-track { display: flex; width: max-content; will-change: transform; animation: wall-scroll var(--duration) linear infinite; }
 .wall-row:nth-child(2) .wall-track { animation-direction: reverse; }
 .wall-group { display: flex; flex: none; gap: 5px; padding-right: 5px; }
-.wall-tile { flex: none; width: var(--tile-w); height: var(--tile-h); border: 0; padding: 0; border-radius: 3px; overflow: hidden; background: #e5d9ce; cursor: default; }
-.wall-tile:nth-child(3n+2) { width: calc(var(--tile-w) * .78); }
+.wall-tile { flex: none; width: var(--tile-w); aspect-ratio: 4 / 5; border-radius: 3px; overflow: hidden; background: #e5d9ce; }
 .wall-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
-@keyframes wall-scroll { to { transform: translate3d(-50%, 0, 0); } }
-.photo-wall.is-paused .wall-track, .photo-wall:focus-within .wall-track { animation-play-state: paused; }
-@media (max-width: 700px) { .photo-wall { --tile-h: clamp(215px, 59vw, 275px); --tile-w: clamp(155px, 45vw, 230px); gap: 4px; } .wall-group { gap: 4px; padding-right: 4px; } }
-@media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } .wall-row { overflow-x: auto; } }
+@keyframes wall-scroll { to { transform: translate3d(var(--distance), 0, 0); } }
+.photo-wall.is-paused .wall-track, .photo-wall.is-offscreen .wall-track { animation-play-state: paused; }
+@media (max-width: 700px) { .photo-wall { --tile-w: clamp(155px, 45vw, 230px); gap: 4px; } .wall-group { gap: 4px; padding-right: 4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .wall-track { animation: none; }
+  .wall-row { overflow-x: auto; }
+  .wall-toggle, .wall-group + .wall-group { display: none; }
+}
 
 
 /* Guest experience refinements — preserve the original floral artwork. */
@@ -1227,17 +1239,10 @@ html { scroll-padding-top: 76px; }
 .faq-item summary { font-size: 15px; min-height: 48px; padding-block: 19px; }
 .faq-answer { padding-right: 12px; }
 .wedding-hashtag { display: block; margin-top: 10px; color: #495547; overflow-wrap: anywhere; }
-.party-pair--sponsors { grid-template-columns: minmax(0,1fr) 1px minmax(0,1fr); width: 100%; margin-inline: auto; }
-
-.party-pair--sponsors .party-names li { overflow-wrap: anywhere; }
 .rsvp-deadline { font-size: 14px; }
 .rsvp-copy > p:not(.eyebrow,.rsvp-deadline) { font-size: 15px; }
 :where(a,button,summary):focus-visible { outline: 2px solid #495547; outline-offset: 4px; }
-#photos .wall-tile img { display: block; }
 @media(max-width:800px) {
- .party-pair--sponsors { grid-template-columns: minmax(0,1fr) 1px minmax(0,1fr); column-gap: clamp(7px, 1.8vw, 16px); width: min(100%, 620px); margin-inline: auto; }
- 
- .party-pair--sponsors .party-names li { margin-bottom: 8px; text-wrap: balance; }
  .faq-layout { gap: 24px; }
  .faq-intro { text-align: center; }
  .faq-answer { padding-right: 0; }
@@ -1246,11 +1251,9 @@ html { scroll-padding-top: 76px; }
  .party-section.section-padding { padding-bottom: clamp(105px,28vw,130px); }
  .music-toggle { min-height: 44px; }
 }
-@media(max-width:360px) { .party-pair--sponsors { column-gap: 10px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
 
 /* December 13 refinements */
-.story-image { touch-action: pan-y pinch-zoom; }
 .full-story h3 { margin: 24px 0 12px; font: 500 23px/1.35 var(--serif); color: var(--accent-dark); }
 .cue-desktop, .cue-mobile { flex-direction: column; align-items: center; }
 .cue-desktop { display: flex; }
@@ -1262,6 +1265,12 @@ html { scroll-padding-top: 76px; }
  .party-group--sponsors { padding-inline: 8px; }
  .party-section > .container { width: calc(100% - 52px); }
  .rsvp-copy { max-width: min(100%, 560px); padding-inline: 24px; }
+}
+/* Give both partners the same space, even on narrow phones. */
+@media (max-width: 540px) {
+  .party-group--sponsors { margin-inline: -12px; padding-inline: 0; }
+  .party-pair--sponsors { font: 400 min(3.23vw, 13.5px)/1.65 var(--sans); }
+  .party-pair--sponsors li { column-gap: 12px; margin-bottom: 7px; }
 }
 @media (hover: none) and (pointer: coarse) {
  .cue-desktop { display: none; }

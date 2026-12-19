@@ -184,30 +184,86 @@ document.addEventListener("DOMContentLoaded", () => {
     const timer = setInterval(() => { if (updateCountdown()) clearInterval(timer); }, 1000);
   }
 
-  // Subtle falling petals; fewer elements for smoother mobile performance.
-  const floralLayer = document.querySelector(".countdown-florals");
-  if (floralLayer && !reducedMotion.matches) {
-    for (let i = 0; i < 20; i++) {
+  // Set up the petals once. CSS handles motion independently of page scrolling.
+  const petals = document.getElementById("sitePetals");
+  if (petals) {
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 60; i++) {
       const petal = document.createElement("span");
-      petal.className = "countdown-petal";
-      petal.style.setProperty("--petal-left", `${(i * 37.7) % 100}%`);
-      petal.style.setProperty("--petal-delay", `${-(i % 9) * 1.8}s`);
-      petal.style.setProperty("--petal-duration", `${12 + (i % 5) * 2}s`);
-      petal.style.setProperty("--petal-drift", `${(i % 2 ? 1 : -1) * (20 + (i % 5) * 16)}px`);
-      floralLayer.appendChild(petal);
+      petal.className = "site-petal";
+      const duration = 12 + Math.random() * 10;
+      const drift = (i % 2 ? 1 : -1) * (14 + Math.random() * 32);
+      // Stagger both the horizontal positions and the starting points of the fall.
+      petal.style.setProperty("--petal-left", ((i * 61.803 + 1) % 100) + "%");
+      petal.style.setProperty("--petal-size", (7 + Math.random() * 7) + "px");
+      petal.style.setProperty("--petal-opacity", .44 + Math.random() * .34);
+      petal.style.setProperty("--petal-duration", duration + "s");
+      petal.style.setProperty("--petal-delay", -duration * ((i * 17 % 37) / 37) + "s");
+      petal.style.setProperty("--drift", drift + "px");
+      fragment.appendChild(petal);
     }
+    petals.appendChild(fragment);
   }
 
-  // Fading, auto-advancing gallery. Replace photo URLs here with your own files.
+  // Story images follow the trip dates. Only the current frame and nearby
+  // slides are fetched, so opening the invitation never downloads the whole set.
   const storyPhotos = [
-    { src: "./images/our-photo-01.webp", alt: "A couple sharing a romantic moment" },
-    { src: "./images/our-photo-02.webp", alt: "Romantic wedding celebration details" },
-    { src: "./images/our-photo-03.webp", alt: "A couple celebrating their love" },
-    { src: "./images/our-photo-04.webp", alt: "A romantic outdoor wedding moment" }
-  ];
+    "in white on the beach",
+    "beneath red lanterns",
+    "sitting together on the net of a sailboat",
+    "with sailboats behind them at sunset",
+    "at dinner beside a white column",
+    "wearing life jackets aboard a motorboat",
+    "by a sunlit window overlooking palm trees",
+    "balancing together on a paddleboard",
+    "making a heart with their hands beneath the palms",
+    "at a restaurant under star-shaped lights",
+    "sitting across from each other at a wooden table",
+    "taking a sunset selfie beside a blue sail",
+    "smiling together in matching white shirts",
+    "sharing a meal beneath two pendant lights",
+    "leaning together against a bright yellow wall",
+    "standing together in an arched mirror",
+    "on a blue-sailed boat at sunset",
+    "smiling together in the afternoon sun",
+    "bundled up in hats and scarves",
+    "on a misty mountain walkway",
+    "beside the Fansipan summit marker",
+    "smiling at a dinner table",
+    "with a pastel bouquet",
+    "sharing a restaurant booth with flowers on the table",
+    "on a street lit by neon signs",
+    "walking hand in hand past a fountain",
+    "posing together beside the fountain",
+    "holding hands at the entrance to Hong Kong Disneyland",
+    "raising their arms in front of the castle",
+    "facing each other below the castle towers",
+    "holding hands and looking back at the camera",
+    "beside the illuminated castle at night",
+    "wearing sunglasses in front of a statue",
+    "taking a selfie against a green mountainside",
+    "overlooking the city and harbor",
+    "looking at each other above the skyline",
+    "leaning on a glass railing with the city below",
+    "smiling at each other on a sunny observation deck",
+    "holding hands beneath a sky full of clouds",
+    "embracing at the city overlook",
+    "posing by a sloping wall near a clock tower",
+    "embracing in the gardens by a lattice tower",
+    "posing on a garden path in front of the tower",
+    "standing side by side on the garden path",
+    "overlooking a rocky island cove",
+    "taking a selfie in the shallows of a lagoon",
+    "on a sandy beach between limestone cliffs",
+    "sharing a kiss on the bow of a turquoise boat",
+    "smiling on the bow with open water behind them",
+    "standing together under the boat canopy"
+  ].map((scene, i) => ({
+    src: "./images/story/" + String(i + 1).padStart(2, "0") + ".webp",
+    alt: "Jayson and Zenia " + scene
+  }));
   const gallery = document.querySelector(".story-image");
   const slides = [document.getElementById("storySlideA"), document.getElementById("storySlideB")];
-  const counter = document.getElementById("storyPhotoCounter");
   let galleryIndex = 0;
   let activeSlide = 0;
   let changing = false;
@@ -215,14 +271,21 @@ document.addEventListener("DOMContentLoaded", () => {
   let galleryTimer;
   let pausedByHover = false;
 
+  const upcoming = new Image();
+  function queueNextPhoto() {
+    if (!galleryVisible || document.hidden || reducedMotion.matches) return;
+    const next = storyPhotos[(galleryIndex + 1) % storyPhotos.length];
+    if (upcoming.getAttribute("src") !== next.src) upcoming.src = next.src;
+  }
   function stopGallery() { clearInterval(galleryTimer); galleryTimer = undefined; }
   function startGallery() {
     stopGallery();
     if (galleryVisible && !pausedByHover && !reducedMotion.matches && !document.hidden) {
+      queueNextPhoto();
       galleryTimer = setInterval(() => showPhoto(galleryIndex + 1), 4800);
     }
   }
-  function showPhoto(index) {
+  async function showPhoto(index) {
     if (changing) return;
     const nextIndex = (index + storyPhotos.length) % storyPhotos.length;
     if (nextIndex === galleryIndex) return;
@@ -230,21 +293,24 @@ document.addEventListener("DOMContentLoaded", () => {
     const photo = storyPhotos[nextIndex];
     const incoming = slides[1 - activeSlide];
     const outgoing = slides[activeSlide];
-    const preload = new Image();
-    preload.onload = () => {
-      incoming.src = photo.src;
-      incoming.alt = photo.alt;
-      requestAnimationFrame(() => {
-        incoming.classList.add("is-active");
-        outgoing.classList.remove("is-active");
-        galleryIndex = nextIndex;
-        activeSlide = 1 - activeSlide;
-        counter.textContent = `${String(galleryIndex + 1).padStart(2, "0")} / ${String(storyPhotos.length).padStart(2, "0")}`;
-        setTimeout(() => { changing = false; }, reducedMotion.matches ? 0 : 760);
-      });
-    };
-    preload.onerror = () => { changing = false; };
-    preload.src = photo.src;
+    incoming.loading = "eager";
+    incoming.src = photo.src;
+    incoming.alt = photo.alt;
+    try {
+      await incoming.decode();
+    } catch {
+      // Keep the current photo on screen after a failed request.
+      changing = false;
+      return;
+    }
+    incoming.removeAttribute("aria-hidden");
+    outgoing.setAttribute("aria-hidden", "true");
+    incoming.classList.add("is-active");
+    outgoing.classList.remove("is-active");
+    galleryIndex = nextIndex;
+    activeSlide = 1 - activeSlide;
+    queueNextPhoto();
+    setTimeout(() => { changing = false; }, reducedMotion.matches ? 0 : 760);
   }
   document.getElementById("previousStoryPhoto").addEventListener("click", () => {
     showPhoto(galleryIndex - 1); startGallery();
@@ -278,6 +344,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gallery.addEventListener("mouseleave", () => { pausedByHover = false; startGallery(); });
   }
   document.addEventListener("visibilitychange", startGallery);
+  reducedMotion.addEventListener?.("change", startGallery);
 
   // Faster typewriter: reveal groups of characters instead of one per timer.
   const dialog = document.getElementById("storyDialog");
