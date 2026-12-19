@@ -282,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     stopGallery();
     if (galleryVisible && !pausedByHover && !reducedMotion.matches && !document.hidden) {
       queueNextPhoto();
-      galleryTimer = setInterval(() => showPhoto(galleryIndex + 1), 4800);
+      galleryTimer = setInterval(() => showPhoto(galleryIndex + 1), 2000);
     }
   }
   async function showPhoto(index) {
