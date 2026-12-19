@@ -342,6 +342,7 @@ html.invitation-active .hero-invitation { animation-play-state: paused; }
 .calendar-btn { background: rgba(250,247,241,.9); border-color: #8c8177; color: var(--ink); }
 .calendar-btn:hover { background: #e8e1d9; }
 /* The story is the final portion of the same watercolor. */
+.story-section .section-intro { margin-bottom: clamp(20px, 3vw, 32px); }
 .story-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: clamp(32px, 6vw, 78px); }
 .story-image {
   position: relative;
@@ -1298,10 +1299,16 @@ html.invitation-active .site-petal { animation-play-state: paused; }
 
 /* Our Photos. Leave a responsive grid in place if scripting is unavailable. */
 .photos-section.section-padding { overflow: hidden; background: #fdfaf5; padding-bottom: 0; }
-.photos-intro { margin-bottom: 24px; }
+.photos-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.25vw, 14px);
+  margin-bottom: clamp(16px, 2vw, 22px);
+}
+.photos-intro .eyebrow { margin: 0; }
 .wall-toggle {
   min-height: 44px;
-  margin-top: 16px;
   border: 1px solid #a18a80;
   border-radius: 30px;
   padding: 8px 18px;
