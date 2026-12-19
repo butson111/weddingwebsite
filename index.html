@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet"/>
-<link href="style.css?v=20261219-fullstory" rel="stylesheet"/>
+<link href="style.css?v=20261219-venues" rel="stylesheet"/>
 <noscript><style>
   .invitation-gate { display: none !important; }
   html.invitation-locked { overflow: auto !important; }
@@ -377,46 +377,48 @@
       </p>
 </div>
 <div class="venue-grid">
-<article class="venue-card">
-<div class="venue-image">
-<img alt="Elegant wedding ceremony setting" loading="lazy" src="./images/church.webp"/>
-<span class="venue-image-label">
-         THE CEREMONY
-        </span>
-</div>
-<div class="venue-content">
-<h3>
-         San Sebastian Parish Church
-        </h3>
-<p class="venue-address" title="San Sebastian Village Parish, Tarlac, 2300">San Sebastian Village Parish, Tarlac, 2300</p>
-<p class="venue-time venue-time--ceremony">
-<span class="venue-time-label">TIME</span>
-<strong>3:00 PM</strong>
-<small class="venue-arrival-note">The ceremony will begin promptly at 3:00 PM. We kindly ask everyone to arrive 15–30 minutes early, especially our beloved principal sponsors, so we can start our celebration on time. Your cooperation is greatly appreciated!</small>
-</p>
-<a class="button button-outline" href="https://maps.app.goo.gl/J3nZtcRpQp3q4GyR8" rel="noopener noreferrer" target="_blank">
-         VIEW ON GOOGLE MAPS &nearrow;
-        </a>
-</div>
-</article>
-<article class="venue-card">
-<div class="venue-image">
-<img alt="Wedding reception venue decorated for a celebration" loading="lazy" src="./images/reception.webp"/>
-<span class="venue-image-label">
-         THE RECEPTION
-        </span>
-</div>
-<div class="venue-content">
-<h3>
-         The Bella Plaza
-        </h3>
-<p class="venue-address" title="47 David Avenue, cor. Dizon St., San Sebastian Village Gate 2, Tarlac, 2300">47 David Avenue, cor. Dizon St., San Sebastian Village Gate 2, Tarlac, 2300</p>
-<p class="venue-time"><span class="venue-time-label">TIME</span><strong>4:30 PM</strong></p>
-<a class="button button-outline" href="https://maps.app.goo.gl/vSGC7SBqytGo1ig77" rel="noopener noreferrer" target="_blank">
-         VIEW ON GOOGLE MAPS &nearrow;
-        </a>
-</div>
-</article>
+  <article class="venue-card">
+    <div class="venue-image">
+      <img alt="Elegant wedding ceremony setting" loading="lazy" src="./images/church.webp"/>
+      <span class="venue-image-label">THE CEREMONY</span>
+    </div>
+    <header class="venue-location">
+      <h3>San Sebastian Parish Church</h3>
+      <p class="venue-address">San Sebastian Village Parish, Tarlac, 2300</p>
+    </header>
+    <div class="venue-content">
+      <p class="venue-time">
+        <span class="venue-time-label">TIME</span>
+        <strong>3:00 PM</strong>
+      </p>
+      <p class="venue-arrival-note">The ceremony will begin promptly at 3:00 PM. We kindly ask everyone to arrive 15–30 minutes early, especially our beloved principal sponsors, so we can start our celebration on time. Your cooperation is greatly appreciated!</p>
+      <a class="button button-outline" href="https://maps.app.goo.gl/J3nZtcRpQp3q4GyR8" rel="noopener noreferrer" target="_blank"
+         aria-label="View San Sebastian Parish Church on Google Maps (opens in a new tab)">
+        VIEW ON GOOGLE MAPS <span aria-hidden="true">&nearrow;</span>
+      </a>
+    </div>
+  </article>
+  <article class="venue-card">
+    <div class="venue-image">
+      <img alt="Wedding reception venue decorated for a celebration" loading="lazy" src="./images/reception.webp"/>
+      <span class="venue-image-label">THE RECEPTION</span>
+    </div>
+    <header class="venue-location">
+      <h3>The Bella Plaza</h3>
+      <p class="venue-address">47 David Avenue, cor. Dizon St., San Sebastian Village Gate 2, Tarlac, 2300</p>
+    </header>
+    <div class="venue-content">
+      <p class="venue-time">
+        <span class="venue-time-label">TIME</span>
+        <strong>4:30 PM</strong>
+      </p>
+      <p class="venue-arrival-note">Please proceed to <strong>The Roma Milano on the second floor</strong>. Food and drinks will be waiting for you.</p>
+      <a class="button button-outline" href="https://maps.app.goo.gl/vSGC7SBqytGo1ig77" rel="noopener noreferrer" target="_blank"
+         aria-label="View The Bella Plaza on Google Maps (opens in a new tab)">
+        VIEW ON GOOGLE MAPS <span aria-hidden="true">&nearrow;</span>
+      </a>
+    </div>
+  </article>
 </div>
 </div>
 </section>
@@ -434,7 +436,7 @@
 <div class="attire-grid">
 <article class="attire-card">
 <div class="attire-image-placeholder">
-<img alt="Principal sponsors wedding attire inspiration" loading="lazy" src="./images/principalsponsors.webp"/>
+<img alt="Principal sponsors wedding attire inspiration" width="1122" height="1402" loading="lazy" decoding="async" src="./images/principalsponsors.webp"/>
 </div>
 <div class="attire-card-copy">
 <p>
@@ -445,7 +447,7 @@
 </article>
 <article class="attire-card">
 <div class="attire-image-placeholder">
-<img alt="Ladies wedding guest attire inspiration" loading="lazy" src="./images/ladies.webp"/>
+<img alt="Ladies wedding guest attire inspiration" width="1080" height="1350" loading="lazy" decoding="async" src="./images/ladies.webp"/>
 </div>
 <div class="attire-card-copy">
 <p>
@@ -455,7 +457,7 @@
 </article>
 <article class="attire-card">
 <div class="attire-image-placeholder">
-<img alt="Gentlemen wedding guest attire inspiration" loading="lazy" src="./images/gentlemen.webp"/>
+<img alt="Gentlemen wedding guest attire inspiration" width="1080" height="1350" loading="lazy" decoding="async" src="./images/gentlemen.webp"/>
 </div>
 <div class="attire-card-copy">
 <p>
@@ -467,7 +469,7 @@
 
 <div class="palette-block">
 <div class="palette-image-placeholder">
-<img alt="Summer Spring wedding color palette featuring blush pink, peach, butter yellow, sage green, sky blue, lavender, and olive green" loading="lazy" src="./images/colortheme.webp"/>
+<img alt="Summer Spring wedding color palette featuring blush pink, peach, butter yellow, sage green, sky blue, lavender, and olive green" width="1380" height="547" loading="lazy" decoding="async" src="./images/colortheme.webp"/>
 </div>
 </div>
 
